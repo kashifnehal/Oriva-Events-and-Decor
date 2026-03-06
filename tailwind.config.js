@@ -1,0 +1,123 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    './app/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/**/*.{js,ts,jsx,tsx,mdx}',
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          50: '#FFE7EB',
+          100: '#FFC9D8',
+          200: '#FFAACC',
+          300: '#FF8CB3',
+          400: '#FF6D99',
+          500: '#FF4D6D',
+          600: '#E63D5A',
+          700: '#B82D47',
+          800: '#8A1E35',
+          900: '#5C0F22',
+        },
+        secondary: {
+          50: '#FFF0F6',
+          100: '#FFDIEE',
+          200: '#FFBCE6',
+          300: '#FFA4DD',
+          400: '#FF8DD5',
+          500: '#FFC2D1',
+        },
+        accent: {
+          50: '#FFFBF0',
+          100: '#FFF6D9',
+          200: '#FFE9A1',
+          300: '#FFDD6A',
+          400: '#FFD166',
+          500: '#FFC857',
+        },
+        background: {
+          light: '#FFF8FB',
+          white: '#FFFFFF',
+        },
+        text: {
+          dark: '#2B2B2B',
+          gray: '#4A4A4A',
+          light: '#6C6C6C',
+        },
+      },
+      fontFamily: {
+        poppins: ['Poppins', 'sans-serif'],
+        inter: ['Inter', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
+      },
+      fontSize: {
+        xs: ['0.75rem', { lineHeight: '1rem' }],
+        sm: ['0.875rem', { lineHeight: '1.25rem' }],
+        base: ['1rem', { lineHeight: '1.5rem' }],
+        lg: ['1.125rem', { lineHeight: '1.75rem' }],
+        xl: ['1.25rem', { lineHeight: '1.75rem' }],
+        '2xl': ['1.5rem', { lineHeight: '2rem' }],
+        '3xl': ['1.875rem', { lineHeight: '2.25rem' }],
+        '4xl': ['2.25rem', { lineHeight: '2.5rem' }],
+        '5xl': ['3rem', { lineHeight: '1' }],
+      },
+      borderRadius: {
+        xs: '0.375rem',
+        sm: '0.5rem',
+        md: '0.75rem',
+        lg: '1rem',
+        xl: '1.25rem',
+        '2xl': '1.5rem',
+      },
+      boxShadow: {
+        xs: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
+        sm: '0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)',
+        base: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
+        md: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)',
+        lg: '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)',
+        xl: '0 25px 50px -12px rgb(0 0 0 / 0.25)',
+        'soft-sm': '0 2px 8px rgba(0, 0, 0, 0.08)',
+        'soft-md': '0 4px 16px rgba(0, 0, 0, 0.1)',
+        'soft-lg': '0 8px 24px rgba(0, 0, 0, 0.12)',
+      },
+      spacing: {
+        xs: '0.25rem',
+        sm: '0.5rem',
+        md: '1rem',
+        lg: '1.5rem',
+        xl: '2rem',
+        '2xl': '3rem',
+        '3xl': '4rem',
+      },
+      animation: {
+        fadeIn: 'fadeIn 0.5s ease-in',
+        slideUp: 'slideUp 0.5s ease-out',
+        slideDown: 'slideDown 0.5s ease-out',
+        pulse: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+      },
+      keyframes: {
+        fadeIn: {
+          from: { opacity: '0' },
+          to: { opacity: '1' },
+        },
+        slideUp: {
+          from: { transform: 'translateY(10px)', opacity: '0' },
+          to: { transform: 'translateY(0)', opacity: '1' },
+        },
+        slideDown: {
+          from: { transform: 'translateY(-10px)', opacity: '0' },
+          to: { transform: 'translateY(0)', opacity: '1' },
+        },
+      },
+      screens: {
+        xs: '320px',
+        sm: '640px',
+        md: '768px',
+        lg: '1024px',
+        xl: '1280px',
+        '2xl': '1536px',
+      },
+    },
+  },
+  plugins: [],
+};

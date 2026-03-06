@@ -1,0 +1,271 @@
+// Event Decoration Booking Platform - SQLite Schema
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ==================== AUTH MODELS ====================
+
+// User model for authentication
+model User {
+  id            String @id @default(cuid())
+  name          String?
+  email         String @unique
+  emailVerified DateTime?
+  password      String? // For credentials provider
+  image         String? // Profile image URL
+  role          String @default("customer") // customer, admin
+  phone         String?
+  
+  // Relations
+  accounts      Account[]
+  sessions      Session[]
+  bookings      Booking[]
+  reviews       Review[]
+  cart          Cart?
+  addresses     Address[]
+  
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// NextAuth Account model
+model Account {
+  id                 String @id @default(cuid())
+  userId             String
+  type               String
+  provider           String
+  providerAccountId  String
+  refresh_token      String?
+  access_token       String?
+  expires_at         Int?
+  token_type         String?
+  scope              String?
+  id_token           String?
+  session_state      String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+// NextAuth Session model
+model Session {
+  id           String @id @default(cuid())
+  sessionToken String @unique
+  userId       String
+  expires      DateTime
+  user         User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Verification Token for email verification
+model VerificationToken {
+  identifier String
+  token      String @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ==================== PRODUCT MODELS ====================
+
+// Product/Package model
+model Product {
+  id          String @id @default(cuid())
+  title       String
+  slug        String @unique
+  description String
+  longDescription String?
+  price       Float
+  originalPrice Float? // For showing discounts
+  category    String // birthday, anniversary, baby-shower, romantic, proposal, corporate
+  images      String // JSON array of image URLs
+  thumbnail   String? // Main image
+  
+  // Package details
+  maxGuests   Int?
+  duration    String? // "2 hours", "4 hours", "full day"
+  inclusions  String // JSON array of inclusions
+  rating      Float @default(0)
+  ratingCount Int @default(0)
+  
+  // Relations
+  bookings    Booking[]
+  reviews     Review[]
+  cartItems   CartItem[]
+  
+  isActive    Boolean @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// City model for location-based services
+model City {
+  id        String @id @default(cuid())
+  name      String @unique
+  slug      String @unique
+  state     String
+  latitude  Float?
+  longitude Float?
+  
+  // Relations
+  bookings  Booking[]
+  
+  isActive  Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==================== CART & CHECKOUT MODELS ====================
+
+// Address model for user delivery addresses
+model Address {
+  id         String @id @default(cuid())
+  userId     String
+  
+  fullName   String
+  phone      String
+  email      String
+  address    String
+  city       String
+  state      String
+  pincode    String
+  
+  isDefault  Boolean @default(false)
+  
+  user       User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+// Cart model
+model Cart {
+  id        String @id @default(cuid())
+  userId    String @unique
+  
+  items     CartItem[]
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Cart Item model
+model CartItem {
+  id        String @id @default(cuid())
+  cartId    String
+  productId String
+  quantity  Int @default(1)
+  
+  cart      Cart @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id])
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@unique([cartId, productId])
+}
+
+// ==================== BOOKING MODELS ====================
+
+// Booking model
+model Booking {
+  id              String @id @default(cuid())
+  bookingNumber   String @unique // User-friendly booking ID like "EDB-20240301-001"
+  
+  userId          String
+  productId       String
+  cityId          String
+  
+  // Booking details
+  city            String
+  date            DateTime
+  timeSlot        String // morning, afternoon, evening, night
+  address         String
+  specialInstructions String?
+  
+  // Pricing
+  basePrice       Float
+  discountApplied Float @default(0)
+  finalPrice      Float
+  
+  // Payment
+  paymentId       String?
+  paymentMethod   String? // stripe, razorpay, manual
+  paymentStatus   String @default("pending") // pending, completed, failed, refunded
+  paidAt          DateTime?
+  
+  // Booking status
+  status          String @default("pending") // pending, confirmed, in-progress, completed, cancelled
+  cancelReason    String?
+  
+  // Relations
+  user            User @relation(fields: [userId], references: [id])
+  product         Product @relation(fields: [productId], references: [id])
+  cityModel       City @relation(fields: [cityId], references: [id])
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// Review model
+model Review {
+  id        String @id @default(cuid())
+  rating    Int // 1-5
+  comment   String?
+  
+  productId String
+  userId    String
+  
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@unique([productId, userId])
+}
+
+// ==================== MARKETING MODELS ====================
+
+// Coupon/Promo model
+model Coupon {
+  id          String @id @default(cuid())
+  code        String @unique
+  description String?
+  
+  discountType String // percentage, fixed
+  discountValue Float
+  
+  maxUseCount Int?
+  usedCount   Int @default(0)
+  
+  minOrderValue Float?
+  
+  validFrom   DateTime
+  validTo     DateTime
+  
+  isActive    Boolean @default(true)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Analytics model for tracking events
+model Analytics {
+  id            String @id @default(cuid())
+  event         String // page_view, product_click, booking_created, payment_completed
+  
+  userId        String? // Nullable for anonymous users
+  productId     String?
+  bookingId     String?
+  
+  metadata      String? // JSON data
+  
+  createdAt     DateTime @default(now())
+}
