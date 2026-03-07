@@ -4,156 +4,188 @@ import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import { useCartHook } from "@/app/hooks/useCart";
 import { useState } from "react";
-import { Menu, X, ShoppingCart, User, LogOut, LogIn } from "lucide-react";
-import { cn } from "@/app/utils/helpers";
+import { SearchModal } from "./SearchModal";
+import {
+  Menu,
+  X,
+  ShoppingCart,
+  User,
+  LogOut,
+  LogIn,
+  MapPin,
+  Search,
+  ArrowRight,
+} from "lucide-react";
+
+const CATEGORIES = [
+  { name: "Balloon Decoration", slug: "balloon-decoration" },
+  { name: "Anniversary", slug: "anniversary" },
+  { name: "Baby Shower", slug: "baby-shower" },
+  { name: "Baby Welcome", slug: "baby-welcome" },
+  { name: "Kids Special", slug: "kids-special" },
+  { name: "Other Decorations", slug: "other-decorations" },
+  { name: "Wedding", slug: "wedding" },
+];
 
 export default function Navbar() {
   const { data: session } = useSession();
   const { totalItems } = useCartHook();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [selectedCity, setSelectedCity] = useState("Select City");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-  const toggleUserMenu = () => setIsUserMenuOpen(!isUserMenuOpen);
-
-  const navLinks = [
-    { href: "/categories", label: "Categories", icon: null },
-    { href: "/gallery", label: "Gallery", icon: null },
-    { href: "/about", label: "About", icon: null },
-    { href: "/contact", label: "Contact", icon: null },
-  ];
 
   return (
-    <nav className="sticky top-0 z-50 bg-white shadow-soft-md border-b border-gray-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="flex items-center space-x-2 text-2xl font-bold text-primary-600"
-          >
-            <span>🎉</span>
-            <span>EventDecor</span>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-text-gray hover:text-primary-600 transition-colors font-medium text-sm"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-
-          {/* Right Section */}
-          <div className="flex items-center space-x-4">
-            {/* Cart */}
-            <Link
-              href="/cart"
-              className="relative p-2 text-text-gray hover:text-primary-600 transition-colors"
-            >
-              <ShoppingCart size={24} />
-              {totalItems > 0 && (
-                <span className="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-primary-600 rounded-full">
-                  {totalItems}
-                </span>
-              )}
+    <>
+      {/* Main Navbar */}
+      <nav className="sticky top-0 z-50 bg-white shadow-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Top Row */}
+          <div className="flex justify-between items-center h-16 gap-6">
+            {/* Logo - Purple */}
+            <Link href="/" className="flex items-center gap-2 flex-shrink-0">
+              <span className="text-2xl font-bold text-primary-600">
+                𝓣eventzz
+              </span>
+              <span className="text-xs font-medium text-neutral-600">
+                Your 1st choice
+              </span>
             </Link>
 
-            {/* User Menu */}
-            <div className="relative">
-              {session ? (
-                <button
-                  onClick={toggleUserMenu}
-                  className="p-2 text-text-gray hover:text-primary-600 transition-colors"
+            {/* Center: Select City + Search - Hidden on mobile */}
+            <div className="hidden lg:flex items-center gap-4 flex-1 ml-8">
+              {/* Select City */}
+              <div className="flex items-center gap-2 bg-neutral-100 px-4 py-2 rounded-lg border border-neutral-300 whitespace-nowrap">
+                <MapPin className="w-5 h-5 text-neutral-600" />
+                <select
+                  value={selectedCity}
+                  onChange={(e) => setSelectedCity(e.target.value)}
+                  className="bg-transparent text-sm font-medium text-neutral-700 outline-none cursor-pointer"
                 >
-                  <User size={24} />
-                </button>
-              ) : (
+                  <option>Select City</option>
+                  <option>Mumbai</option>
+                  <option>Delhi</option>
+                  <option>Bangalore</option>
+                  <option>Hyderabad</option>
+                </select>
+              </div>
+
+              {/* Search Bar */}
+              <div
+                onClick={() => setIsSearchOpen(true)}
+                className="flex items-center gap-3 bg-neutral-100 px-4 py-2 rounded-lg border border-neutral-300 flex-1 cursor-pointer hover:border-primary-600 transition-colors"
+              >
+                <Search className="w-5 h-5 text-neutral-600" />
+                <input
+                  type="text"
+                  placeholder='Search "Birthday"'
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsSearchOpen(true);
+                  }}
+                  onFocus={() => setIsSearchOpen(true)}
+                  className="bg-transparent text-sm outline-none w-full text-neutral-700 placeholder-neutral-500"
+                />
+              </div>
+            </div>
+
+            {/* Right Section: Cart & Signup */}
+            <div className="flex items-center gap-4">
+              {/* Cart Icon */}
+              <Link
+                href="/cart"
+                className="relative hidden lg:flex items-center justify-center"
+              >
+                <ShoppingCart className="w-6 h-6 text-neutral-700 hover:text-primary-600 transition-colors" />
+                {totalItems > 0 && (
+                  <span className="absolute -top-2 -right-2 inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-secondary-500 rounded-full">
+                    {totalItems}
+                  </span>
+                )}
+              </Link>
+
+              {/* Signup Button */}
+              {!session && (
                 <Link
                   href="/login"
-                  className="flex items-center space-x-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-500 transition-colors font-medium text-sm"
+                  className="hidden lg:flex items-center gap-2 text-primary-600 font-medium hover:text-primary-700"
                 >
-                  <LogIn size={18} />
-                  <span>Login</span>
+                  Signup
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
               )}
 
-              {/* User Dropdown Menu */}
-              {session && isUserMenuOpen && (
-                <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 border border-gray-100">
-                  <div className="px-4 py-2 border-b border-gray-100">
-                    <p className="font-medium text-text-dark">
-                      {session.user?.name}
-                    </p>
-                    <p className="text-sm text-text-light">
-                      {session.user?.email}
-                    </p>
-                  </div>
-                  <Link
-                    href="/account"
-                    className="block px-4 py-2 text-text-gray hover:bg-background-light transition-colors"
-                  >
-                    My Account
-                  </Link>
-                  <Link
-                    href="/orders"
-                    className="block px-4 py-2 text-text-gray hover:bg-background-light transition-colors"
-                  >
-                    My Orders
-                  </Link>
-                  <button
-                    onClick={() => {
-                      signOut({ callbackUrl: "/" });
-                      setIsUserMenuOpen(false);
-                    }}
-                    className="w-full text-left px-4 py-2 text-error-500 hover:bg-background-light transition-colors flex items-center space-x-2"
-                  >
-                    <LogOut size={18} />
-                    <span>Logout</span>
-                  </button>
-                </div>
+              {/* Account / Logout */}
+              {session && (
+                <button
+                  onClick={() => signOut()}
+                  className="hidden lg:flex items-center gap-2 text-neutral-700 font-medium hover:text-primary-600"
+                >
+                  <User className="w-4 h-4" />
+                  Account
+                </button>
               )}
-            </div>
 
-            {/* Mobile Menu Button */}
-            <button
-              onClick={toggleMenu}
-              className="md:hidden p-2 text-text-gray hover:text-primary-600 transition-colors"
-            >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+              {/* Mobile Menu Toggle */}
+              <button
+                onClick={toggleMenu}
+                className="lg:hidden p-2 text-neutral-700"
+              >
+                {isMenuOpen ? (
+                  <X className="w-6 h-6" />
+                ) : (
+                  <Menu className="w-6 h-6" />
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* Category Navigation Row */}
+          <div className="hidden lg:flex items-center gap-8 h-14 border-t border-neutral-200">
+            {CATEGORIES.map((category) => (
+              <Link
+                key={category.slug}
+                href={`/categories/${category.slug}`}
+                className="text-sm font-medium text-primary-600 hover:text-primary-700 transition-colors whitespace-nowrap"
+              >
+                {category.name}
+              </Link>
+            ))}
           </div>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden col-span-full border-t border-gray-100 py-4 space-y-2 animate-slideDown">
-            {navLinks.map((link) => (
+          <div className="lg:hidden border-t border-neutral-200 bg-neutral-50 px-4 py-4 space-y-4">
+            {CATEGORIES.map((category) => (
               <Link
-                key={link.href}
-                href={link.href}
-                className="block px-4 py-2 text-text-gray hover:bg-background-light hover:text-primary-600 transition-colors rounded-lg"
-                onClick={() => setIsMenuOpen(false)}
+                key={category.slug}
+                href={`/categories/${category.slug}`}
+                className="block text-sm font-medium text-neutral-700 hover:text-primary-600"
               >
-                {link.label}
+                {category.name}
               </Link>
             ))}
-            {!session && (
-              <Link
-                href="/login"
-                className="block px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-500 transition-colors font-medium text-center"
-              >
-                Login / Signup
-              </Link>
-            )}
+            <Link
+              href="/cart"
+              className="flex items-center gap-2 text-sm font-medium text-neutral-700 hover:text-primary-600"
+            >
+              <ShoppingCart className="w-4 h-4" />
+              Cart {totalItems > 0 && `(${totalItems})`}
+            </Link>
           </div>
         )}
-      </div>
-    </nav>
+      </nav>
+
+      {/* Search Modal */}
+      <SearchModal
+        isOpen={isSearchOpen}
+        onClose={() => setIsSearchOpen(false)}
+      />
+    </>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Poppins, Inter } from "next/font/google";
 import { Providers } from "./providers";
+import Navbar from "./components/Navbar";
 import "./globals.css";
 
 // Import fonts
@@ -25,6 +26,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://eventdecor.com"),
   title: {
     default: "Event Decor Booking Platform - Premium Decoration Services",
     template: "%s | Event Decor",
@@ -109,7 +111,10 @@ export default function RootLayout({
         className={`${poppins.variable} ${inter.variable} bg-background-light font-inter`}
         suppressHydrationWarning
       >
-        <Providers>{children}</Providers>
+        <Providers>
+          <Navbar />
+          {children}
+        </Providers>
       </body>
     </html>
   );

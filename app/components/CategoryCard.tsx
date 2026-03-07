@@ -22,7 +22,7 @@ export default function CategoryCard({
   color,
 }: CategoryCardProps) {
   return (
-    <Link href={`/categories/${slug}`}>
+    <Link href={`/products?category=${slug}`}>
       <div className="group relative w-full h-64 md:h-72 rounded-2xl overflow-hidden shadow-soft-md hover:shadow-soft-lg transition-all duration-300 hover:-translate-y-2 cursor-pointer card">
         {/* Background Image */}
         <Image

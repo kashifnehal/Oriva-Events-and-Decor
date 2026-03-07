@@ -59,10 +59,11 @@ export default function CartPage() {
                 >
                   {/* Product Image */}
                   <div className="w-24 h-24 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
-                    <img
-                      src={item.product.thumbnail || item.product.images[0]}
-                      alt={item.product.title}
-                      className="w-full h-full object-cover"
+                    <div
+                      className="w-full h-full bg-cover bg-center"
+                      style={{
+                        backgroundImage: `url(${item.product.thumbnail || item.product.images[0]})`,
+                      }}
                     />
                   </div>
 
@@ -77,7 +78,9 @@ export default function CartPage() {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <button
-                          onClick={() => updateQty(item.productId, item.quantity - 1)}
+                          onClick={() =>
+                            updateQty(item.productId, item.quantity - 1)
+                          }
                           className="border border-gray-300 px-2 py-1 rounded hover:bg-gray-100"
                         >
                           −
@@ -86,7 +89,9 @@ export default function CartPage() {
                           {item.quantity}
                         </span>
                         <button
-                          onClick={() => updateQty(item.productId, item.quantity + 1)}
+                          onClick={() =>
+                            updateQty(item.productId, item.quantity + 1)
+                          }
                           className="border border-gray-300 px-2 py-1 rounded hover:bg-gray-100"
                         >
                           +
@@ -94,7 +99,10 @@ export default function CartPage() {
                       </div>
                       <div className="text-right">
                         <p className="font-bold text-gray-900">
-                          ₹{(item.product.price * item.quantity).toLocaleString()}
+                          ₹
+                          {(
+                            item.product.price * item.quantity
+                          ).toLocaleString()}
                         </p>
                         <p className="text-sm text-gray-600">
                           ₹{item.product.price.toLocaleString()} each

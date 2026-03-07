@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { CategoryCard } from "@/app/components";
 
 const CATEGORIES = [
   {
@@ -11,7 +10,8 @@ const CATEGORIES = [
     image:
       "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500&h=400&fit=crop",
     count: 45,
-    description: "Celebrate with colorful balloons, banners, and fun decorations",
+    description:
+      "Celebrate with colorful balloons, banners, and fun decorations",
   },
   {
     id: "anniversary",
@@ -87,10 +87,9 @@ export default function CategoriesPage() {
               <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow">
                 {/* Image */}
                 <div className="h-64 overflow-hidden bg-gray-100">
-                  <img
-                    src={category.image}
-                    alt={category.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  <div
+                    className="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-300"
+                    style={{ backgroundImage: `url(${category.image})` }}
                   />
                 </div>
 
@@ -118,7 +117,9 @@ export default function CategoriesPage() {
       {/* CTA Section */}
       <div className="bg-gradient-to-r from-brand-primary to-pink-500 text-white py-12 mt-12">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Can't Find What You're Looking For?</h2>
+          <h2 className="text-3xl font-bold mb-4">
+            Couldn&apos;t Find What You&apos;re Looking For?
+          </h2>
           <p className="mb-6 text-lg opacity-90">
             Try our custom decoration service for personalized event planning
           </p>

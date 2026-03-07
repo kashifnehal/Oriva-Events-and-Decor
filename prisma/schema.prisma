@@ -14,12 +14,13 @@ datasource db {
 model User {
   id            String @id @default(cuid())
   name          String?
-  email         String @unique
+  email         String? @unique
   emailVerified DateTime?
   password      String? // For credentials provider
   image         String? // Profile image URL
   role          String @default("customer") // customer, admin
-  phone         String?
+  phone         String? @unique // WhatsApp number for OTP login
+  verified      Boolean @default(false) // Phone verified via OTP
   
   // Relations
   accounts      Account[]
@@ -71,6 +72,20 @@ model VerificationToken {
   @@unique([identifier, token])
 }
 
+// OTP Store for WhatsApp/SMS authentication
+model OTPStore {
+  id        String @id @default(cuid())
+  phone     String // Full phone number with country code (e.g., 919658253437)
+  otp       String // 4-digit OTP code
+  expiresAt DateTime // When OTP expires
+  attempts  Int @default(0) // Number of failed verification attempts
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@index([phone])
+}
+
 // ==================== PRODUCT MODELS ====================
 
 // Product/Package model
@@ -90,6 +105,14 @@ model Product {
   maxGuests   Int?
   duration    String? // "2 hours", "4 hours", "full day"
   inclusions  String // JSON array of inclusions
+  
+  // New product enhancements
+  colors      String? // JSON array of available color options
+  includedItems String? // JSON array of what's included in the package
+  faqs        String? // JSON array of FAQ objects {question, answer}
+  deliveryInfo String? // JSON object with delivery terms and details
+  careInfo    String? // JSON object with care instructions and tips
+  
   rating      Float @default(0)
   ratingCount Int @default(0)
   

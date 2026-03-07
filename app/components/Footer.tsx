@@ -20,26 +20,26 @@ export default function Footer() {
     Company: [
       { label: "About Us", href: "/about" },
       { label: "Contact", href: "/contact" },
-      { label: "Blog", href: "/blog" },
-      { label: "Careers", href: "/careers" },
+      { label: "Gallery", href: "/gallery" },
+      { label: "Products", href: "/products" },
     ],
     Services: [
-      { label: "Birthday Decoration", href: "/categories/birthday" },
-      { label: "Anniversary Decoration", href: "/categories/anniversary" },
-      { label: "Baby Shower", href: "/categories/baby-shower" },
-      { label: "Proposal Setup", href: "/categories/proposal" },
+      { label: "Birthday Decoration", href: "/products?category=birthday" },
+      { label: "Anniversary", href: "/products?category=anniversary" },
+      { label: "Baby Shower", href: "/products?category=baby-shower" },
+      { label: "Proposal Setup", href: "/products?category=proposal" },
     ],
     Support: [
-      { label: "FAQ", href: "/faq" },
-      { label: "Booking Guide", href: "/booking-guide" },
-      { label: "Pricing", href: "/pricing" },
-      { label: "Refund Policy", href: "/refund-policy" },
+      { label: "Categories", href: "/categories" },
+      { label: "Booking", href: "/checkout" },
+      { label: "Contact Us", href: "/contact" },
+      { label: "My Orders", href: "/orders" },
     ],
     Legal: [
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms & Conditions", href: "/terms" },
-      { label: "Cancellation Policy", href: "/cancellation" },
-      { label: "Partner With Us", href: "/partner" },
+      { label: "Privacy Policy", href: "#" },
+      { label: "Terms & Conditions", href: "#" },
+      { label: "Shipping Policy", href: "#" },
+      { label: "Return Policy", href: "#" },
     ],
   };
 
@@ -91,8 +91,8 @@ export default function Footer() {
                 {title}
               </h3>
               <ul className="space-y-3">
-                {links.map((link) => (
-                  <li key={link.href}>
+                {links.map((link, index) => (
+                  <li key={`${title}-${index}`}>
                     <Link
                       href={link.href}
                       className="text-gray-400 hover:text-primary-400 transition-colors duration-200 text-sm"

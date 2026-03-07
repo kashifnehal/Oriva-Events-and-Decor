@@ -74,7 +74,9 @@ const CATEGORIES = [
 
 export default function GalleryPage() {
   const [selectedCategory, setSelectedCategory] = useState("");
-  const [selectedImage, setSelectedImage] = useState<(typeof GALLERY_IMAGES)[0] | null>(null);
+  const [selectedImage, setSelectedImage] = useState<
+    (typeof GALLERY_IMAGES)[0] | null
+  >(null);
 
   const filteredImages = selectedCategory
     ? GALLERY_IMAGES.filter((img) => img.category === selectedCategory)
@@ -85,9 +87,7 @@ export default function GalleryPage() {
       {/* Header */}
       <div className="bg-white border-b">
         <div className="container mx-auto px-4 py-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">
-            Our Gallery
-          </h1>
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">Our Gallery</h1>
           <p className="text-gray-600 text-lg">
             Explore our past decoration projects and find inspiration
           </p>
@@ -122,14 +122,15 @@ export default function GalleryPage() {
               onClick={() => setSelectedImage(image)}
               className="cursor-pointer group overflow-hidden rounded-lg bg-gray-100 aspect-square hover:shadow-xl transition-shadow"
             >
-              <img
-                src={image.image}
-                alt={image.title}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+              <div
+                className="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-300"
+                style={{ backgroundImage: `url(${image.image})` }}
               />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-end p-4">
                 <div className="translate-y-4 group-hover:translate-y-0 transition-transform">
-                  <p className="text-white font-semibold text-sm">{image.title}</p>
+                  <p className="text-white font-semibold text-sm">
+                    {image.title}
+                  </p>
                 </div>
               </div>
             </div>
@@ -161,10 +162,9 @@ export default function GalleryPage() {
             >
               <X size={32} />
             </button>
-            <img
-              src={selectedImage.image}
-              alt={selectedImage.title}
-              className="w-full h-auto rounded-lg"
+            <div
+              className="w-full h-96 rounded-lg bg-cover bg-center"
+              style={{ backgroundImage: `url(${selectedImage.image})` }}
             />
             <div className="mt-4 text-white">
               <h3 className="text-2xl font-bold">{selectedImage.title}</h3>

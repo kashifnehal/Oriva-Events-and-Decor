@@ -3,11 +3,13 @@
 import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { Package, Calendar, DollarSign, MapPin } from "lucide-react";
 
 export default function OrdersPage() {
   const { data: session, status } = useSession();
-  const [bookings, setBookings] = useState<any[]>([]);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const [bookings, setBookings] = useState<Record<string, any>[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -59,14 +61,14 @@ export default function OrdersPage() {
               No Orders Yet
             </h2>
             <p className="text-gray-600 mb-6">
-              You haven't made any decoration bookings yet.
+              You haven&apos;t made any decoration bookings yet.
             </p>
-            <a
+            <Link
               href="/products"
               className="inline-block bg-brand-primary text-white px-6 py-3 rounded-lg hover:bg-brand-dark transition font-semibold"
             >
               Browse Packages
-            </a>
+            </Link>
           </div>
         ) : (
           <div className="space-y-6">
